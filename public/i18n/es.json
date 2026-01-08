@@ -1,0 +1,21 @@
+{
+  "dragAndDrop": "Arrastrar y soltar",
+  "toOrganizeEntities": "para organizar entidades",
+  "signOff": "Cerrar Sesión",
+  "News": "Noticias",
+  "New": "Nuevo",
+  "Submit": "Enviar",
+  "Operator": "Operador",
+  "OperatorAdded": "Operador agregado correctamente",
+  "Add": "Agregar",
+  "All": "Todos",
+  "name": "Nombre",
+  "lastName": "Apellido",
+  "enrollNumber": "Número de inscripción",
+  "issueDate": "Fecha de emisión",
+  "organization": "Organización",
+  "stateGovernmentLevel1": "Provincia",
+  "stateGovernmentLevel2": "Partido",
+  "stateGovernmentLevel3": "Localidad",
+  "organizationUnits": "Unidades Organizativas"
+}

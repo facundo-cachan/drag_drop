@@ -1,0 +1,77 @@
+import { View, Text } from "@/components";
+
+import type { JSX } from "react";
+import type { TableCellProps, TableHeaderProps, TableProps, TableRowProps } from "./types";
+
+/**
+ * @component Table
+ * @description A flexible table component built with a compound component pattern.
+ *
+ * @param {object} props - The props for the component.
+ * @param {JSX.Element} props.children - The content of the table, should include `Table.Header` and `Table.Body`.
+ * @param {string} [props.className] - Additional class names for the table container.
+ *
+ * @returns {JSX.Element} The rendered table component.
+ *
+ * @example
+ * <Table>
+ *   <Table.Header>
+ *     <Table.Row>
+ *       <Table.Cell type="th">Name</Table.Cell>
+ *       <Table.Cell type="th">Email</Table.Cell>
+ *     </Table.Row>
+ *   </Table.Header>
+ *   <Table.Body>
+ *     <Table.Row>
+ *       <Table.Cell>John Doe</Table.Cell>
+ *       <Table.Cell>john@example.com</Table.Cell>
+ *     </Table.Row>
+ *   </Table.Body>
+ * </Table>
+ */
+const Table = ({ id, children, className = "" }: TableProps): JSX.Element => (
+  <View className={`w-full overflow-x-auto rounded-lg border ${className}`}>
+    <View id={id} type="table" className="table-auto md:table-fixed w-full border-collapse">
+      {children}
+    </View>
+  </View>
+);
+
+const TableHeader = ({ children }: TableHeaderProps) => (
+  <View type="thead">
+    {children}
+  </View>
+);
+
+const TableBody = ({ children }: TableHeaderProps) => (
+  <View type="tbody" className="divide-y divide-gray-200">
+    {children}
+  </View>
+);
+
+const TableRow = ({ children, className = "" }: TableRowProps) => (
+  <View type="tr" className={className}>
+    {children}
+  </View>
+);
+
+const TableCell = ({ children, type = "td", className = "" }: TableCellProps) => {
+  const baseClasses = "";
+  const headerClasses = "";
+  const cellClasses = "";
+
+  const finalClassName = `${baseClasses} ${type === 'th' ? headerClasses : cellClasses} ${className}`.trim();
+
+  return (
+    <View type={type} className={finalClassName}>
+      {typeof children === 'string' ? <Text>{children}</Text> : children}
+    </View>
+  );
+};
+
+Table.Header = TableHeader;
+Table.Body = TableBody;
+Table.Row = TableRow;
+Table.Cell = TableCell;
+
+export default Table;

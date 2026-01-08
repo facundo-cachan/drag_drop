@@ -1,0 +1,56 @@
+---
+name: Link
+route: /link
+menu: Atoms
+---
+
+import { Playground, Props } from "docz";
+import { Link } from "@/components";
+
+# Link
+
+The Link component is used to navigate between pages.
+
+## Usage
+
+```jsx
+import { Link } from "../../";
+```
+
+## Properties
+
+### href - required
+
+The URL to navigate to.
+
+```jsx
+<Link href="https://www.schibsted.com">Schibsted</Link>
+```
+
+### label - required
+
+The URL to navigate to.
+
+```jsx
+<Link href="https://www.schibsted.com">Schibsted</Link>
+```
+
+### target - optional
+
+The target of the link.
+
+```jsx
+<Link href="https://www.schibsted.com" target="_blank">
+  Schibsted
+</Link>
+```
+
+### className - optional
+
+The class name of the link.
+
+```jsx
+<Link href="https://www.schibsted.com" className="myCustomClass">
+  Schibsted
+</Link>
+```

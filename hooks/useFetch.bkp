@@ -1,0 +1,45 @@
+"use client";
+
+import { baseConfig } from "@repo/config/apis";
+
+interface ApiResponse<T = any> {
+  data?: T;
+  type: "success" | "error" | "warning" | "info";
+  message: string;
+}
+
+const useFetch = async <T = any>(
+  url: string,
+  options?: RequestInit,
+): Promise<ApiResponse<T>> => {
+  // console.log({ url, options });
+  if (!url) {
+    return {
+      type: "error",
+      message: "URL is required",
+    };
+  }
+
+  const mergedOptions = Object.assign({}, baseConfig, options);
+
+  // console.log({ baseConfig, options, mergedOptions });
+
+  try {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    return { data, type: "success", message: "Data fetched successfully" };
+  } catch (error) {
+    return {
+      type: "error",
+      message: error instanceof Error ? error.message : "Unknown error",
+    };
+  }
+};
+
+export default useFetch;
